@@ -13,9 +13,12 @@ case "${1:-}" in
 esac
 
 mkdir -p "$ziel/skills" "$ziel/agents"
-rm -rf "$ziel/skills/nachtlauf"
-cp -R "$quelle/skills/nachtlauf" "$ziel/skills/"
-chmod +x "$ziel/skills/nachtlauf/scripts/"*.sh
+for s in "$quelle/skills/"*/; do
+  n="$(basename "$s")"
+  rm -rf "$ziel/skills/$n"
+  cp -R "${s%/}" "$ziel/skills/"
+  if [ -d "$ziel/skills/$n/scripts" ]; then chmod +x "$ziel/skills/$n/scripts/"*.sh; fi
+done
 for f in "$quelle/agents/"*.md; do
   z="$ziel/agents/$(basename "$f")"
   if [ -f "$z" ] && ! cmp -s "$f" "$z"; then cp "$z" "$z.bak"; echo "Sicherung: $z.bak"; fi

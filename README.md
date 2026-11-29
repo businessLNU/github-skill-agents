@@ -41,6 +41,10 @@ git clone https://github.com/businessLNU/github-skill-agents && cd github-skill-
 
 **Voraussetzungen:** bash, git ≥ 2.17, awk, Claude Code. Empfohlen: `flock` und `timeout` (auf Linux meist vorhanden: util-linux, coreutils; macOS: `brew install flock coreutils`). Fehlen sie, nehmen die Skripte einen Ersatz. Prüfen mit `skills/nachtlauf/scripts/pruefe-umgebung.sh`.
 
+## Übergabe auf Zuruf
+
+Der zweite Skill `uebergabe` reagiert auf „Mach eine Übergabe“, „Mach ein neues Kontextfenster“ oder „das Fenster wird zu groß“: Er fasst kurz zusammen, schreibt `Uebergabe_Sitzung.md` und endet mit einer fetten **/clear**-Zeile (ja oder nein). `/clear` tippst du selbst; im neuen Fenster liest Claude zuerst die Übergabe.
+
 ## Einrichten je Projekt
 
 1. `skills/nachtlauf/vorlagen/nachtlauf.env` nach `<repo>/.claude/nachtlauf.env` kopieren und anpassen: Ablageort, Wächter-Befehl, Livegang, geteilte Ordner. Beispiel: [beispiele/cookiepass.env](beispiele/cookiepass.env).
@@ -65,6 +69,7 @@ Sage „Nachtlauf“, „Sparlauf“ (sparsam bei Kontolimit) oder „ich gehe s
 ```
 .claude-plugin/          Plugin und Marktplatz
 agents/                  bau (Sonnet), pruefer (Opus), helfer (Haiku)
+skills/uebergabe/        Übergabe auf Zuruf (SKILL.md)
 skills/nachtlauf/
   SKILL.md               Kernregeln (wird beim Auslösen geladen)
   referenz/              livegang.md, proben.md – nur bei Bedarf gelesen

@@ -1,6 +1,6 @@
 {
   "name": "nachtlauf",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Autonomer Nachtlauf mit Agenten: Hauptsitzung dirigiert, Bau-, Prüf- und Helfer-Agenten (Sonnet, Opus, Haiku) arbeiten Etappen in eigenen git-Kopien ab, Wächter belegen jede Etappe.",
   "license": "MIT",
   "author": {

@@ -1,7 +1,7 @@
 {
   "name": "github-skill-agents",
   "owner": {
-    "name": "Cookiepass"
+    "name": "PF Dev"
   },
   "description": "Deutscher Claude-Code-Skill für autonome Nachtläufe mit Agenten.",
   "plugins": [

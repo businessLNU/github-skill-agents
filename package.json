@@ -3,15 +3,33 @@
   "version": "1.0.0",
   "description": "Nachtlauf-Skill für Claude Code: Agenten (Opus, Sonnet, Haiku), Skripte, Vorlagen.",
   "license": "MIT",
-  "author": "businessLNU",
-  "repository": { "type": "git", "url": "git+https://github.com/businessLNU/github-skill-agents.git" },
-  "bin": { "github-skill-agents": "bin/cli.js" },
+  "author": "PF Dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/businessLNU/github-skill-agents.git"
+  },
+  "bin": {
+    "github-skill-agents": "bin/cli.js"
+  },
   "scripts": {
     "installieren": "node bin/cli.js",
     "installieren:projekt": "node bin/cli.js --projekt .",
     "pruefen": "bash skills/nachtlauf/scripts/pruefe-umgebung.sh"
   },
-  "files": ["bin", "agents", "skills", "install.sh", "beispiele", "LICENSE", ".claude-plugin"],
-  "engines": { "node": ">=16" },
-  "os": ["darwin", "linux"]
+  "files": [
+    "bin",
+    "agents",
+    "skills",
+    "install.sh",
+    "beispiele",
+    "LICENSE",
+    ".claude-plugin"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ]
 }

@@ -4,7 +4,7 @@
   "description": "Autonomer Nachtlauf mit Agenten: Hauptsitzung dirigiert, Bau-, Prüf- und Helfer-Agenten (Sonnet, Opus, Haiku) arbeiten Etappen in eigenen git-Kopien ab, Wächter belegen jede Etappe.",
   "license": "MIT",
   "author": {
-    "name": "Cookiepass"
+    "name": "PF Dev"
   },
   "keywords": [
     "nachtlauf",

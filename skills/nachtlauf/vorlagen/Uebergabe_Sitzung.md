@@ -24,3 +24,6 @@ Für die nächste Sitzung (nach `/clear`, neues Fenster) und den Nutzer am Morge
 ```text
 …
 ```
+
+---
+**/clear**: ja | nein – Grund (Pflichtzeile, `/clear` fett; ja nur, wenn nichts mehr läuft und diese Übergabe gepusht ist)

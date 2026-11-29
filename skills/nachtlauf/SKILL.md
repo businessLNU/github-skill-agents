@@ -98,7 +98,6 @@ Wie oben, aber: billigster Punkt zuerst, eine Etappe ist ein gültiger Lauf, nic
 - `bash $S/scripts/start.sh --ende`, Plan-Kopf entfernen, Kopien `git worktree remove`.
 
 ## Schlusszeile (immer)
-Jede Ausgabe der Hauptsitzung endet mit einer letzten Zeile zu **/clear** – das Wort `/clear` immer fett:
-- `**/clear**: ja` – Übergabe geschrieben und gepusht, kein Agent und kein Lauf aktiv (Agent-IDs stehen in `agenten.txt`), Kontext groß. Auch „Ich starte **/clear**“.
-- `**/clear**: nein` – ein Agent oder Lauf läuft, die Übergabe fehlt oder die Etappe ist halb fertig. Auch „Mach **/clear** noch nicht“.
-Immer mit einem kurzen Grund; nach `ja` steht dabei, was das neue Fenster zuerst liest (`Uebergabe_Sitzung.md`).
+Jede Ausgabe der Hauptsitzung endet mit einer Zeile zu **/clear**. `/clear` ist immer fett und steht allein in einer eigenen Zeile, davor eine Leerzeile.
+- **ja** (Übergabe geschrieben und gepusht, kein Agent und kein Lauf aktiv, IDs in `agenten.txt`, Kontext groß). Davor steht ein Satz, was das neue Fenster zuerst liest. Danach Leerzeile, dann allein: `**/clear**: ja` (oder `Ich starte **/clear**`).
+- **nein** (Agent oder Lauf läuft, Übergabe fehlt, Etappe halb fertig). Allein: `**/clear**: nein` (oder `Mach **/clear** noch nicht`), dann Leerzeile und darunter eine eigene Zeile mit dem Grund.

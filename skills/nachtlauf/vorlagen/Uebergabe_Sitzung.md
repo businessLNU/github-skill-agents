@@ -26,4 +26,8 @@ Für die nächste Sitzung (nach `/clear`, neues Fenster) und den Nutzer am Morge
 ```
 
 ---
-**/clear**: ja | nein – Grund (Pflichtzeile, `/clear` fett; ja nur, wenn nichts mehr läuft und diese Übergabe gepusht ist)
+Das neue Fenster liest zuerst `Uebergabe_Sitzung.md`.
+
+**/clear**: ja
+
+(Pflicht: `/clear` fett, allein in einer Zeile, davor eine Leerzeile. Bei nein: `**/clear**: nein`, Leerzeile, darunter eine Zeile mit dem Grund. Ja nur, wenn nichts mehr läuft und diese Übergabe gepusht ist.)

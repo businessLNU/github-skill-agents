@@ -25,6 +25,13 @@ claude plugin marketplace add businessLNU/github-skill-agents
 claude plugin install nachtlauf@github-skill-agents
 ```
 
+**Per npm/npx (eine Zeile, braucht Node ≥ 16):**
+```
+npx github:businessLNU/github-skill-agents                    # nach ~/.claude
+npx github:businessLNU/github-skill-agents --projekt /pfad    # nur ein Projekt
+```
+Im geklonten Ordner: `npm run installieren` bzw. `npm run installieren:projekt`.
+
 **Ohne Plugin-System:**
 ```
 git clone https://github.com/businessLNU/github-skill-agents && cd github-skill-agents

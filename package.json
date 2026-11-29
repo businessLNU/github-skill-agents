@@ -1,7 +1,7 @@
 {
   "name": "github-skill-agents",
-  "version": "1.2.0",
-  "description": "Nachtlauf-Skill für Claude Code: Agenten (Opus, Sonnet, Haiku), Skripte, Vorlagen.",
+  "version": "1.5.0",
+  "description": "Nachtlauf- und Übergabe-Skill für Claude Code: Agenten (Opus, Sonnet, Haiku), Skripte, Vorlagen.",
   "license": "MIT",
   "author": "PF Dev",
   "repository": {
@@ -14,11 +14,13 @@
   "scripts": {
     "installieren": "node bin/cli.js",
     "installieren:projekt": "node bin/cli.js --projekt .",
-    "pruefen": "bash skills/nachtlauf/scripts/pruefe-umgebung.sh"
+    "pruefen": "bash skills/nachtlauf/scripts/pruefe-umgebung.sh",
+    "test": "bash test/selbsttest.sh"
   },
   "files": [
     "bin",
     "agents",
+    "hooks",
     "skills",
     "install.sh",
     "beispiele",

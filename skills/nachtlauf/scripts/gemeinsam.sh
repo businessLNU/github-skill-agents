@@ -21,3 +21,6 @@ nl_konfig() {
   NL_DIR="${NL_DIR:-$NL_BASIS/aktuell}"
   NL_TIMEOUT="${NL_TIMEOUT:-1700}"
 }
+
+# Nachtordner muss von start.sh angelegt sein (sonst entstünde <NL_BASIS>/aktuell als echter Ordner).
+nl_ordner() { [ -d "$NL_DIR" ] || nl_fehler "Nachtordner fehlt: $NL_DIR – zuerst start.sh"; }

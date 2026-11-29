@@ -40,6 +40,7 @@ mkdir -p "$NL_DIR/bin" "$NL_DIR/belege" "$NL_DIR/vorlagen"
 for f in gemeinsam.sh lauf.sh warte.sh kopie.sh pruefe-umgebung.sh; do cp "$hier/$f" "$NL_DIR/bin/"; done
 chmod +x "$NL_DIR/bin/"*.sh
 cp "$hier/../vorlagen/"*.md "$NL_DIR/vorlagen/"
+cp "$hier/../referenz/proben.md" "$NL_DIR/"
 for f in regeln-bauen.md Uebergabe_Sitzung.md; do
   [ -f "$NL_DIR/$f" ] || cp "$hier/../vorlagen/$f" "$NL_DIR/"
 done

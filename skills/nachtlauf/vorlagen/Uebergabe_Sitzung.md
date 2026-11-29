@@ -26,8 +26,8 @@ Für die nächste Sitzung (nach `/clear`, neues Fenster) und den Nutzer am Morge
 ```
 
 ---
-Das neue Fenster liest zuerst `Uebergabe_Sitzung.md`.
+Im neuen Fenster „Lies die Übergabe in `<NL>/Uebergabe_Sitzung.md`“ eingeben.
 
 **/clear**: ja
 
-(Pflicht: `/clear` fett, allein in einer Zeile, davor eine Leerzeile. Bei nein: `**/clear**: nein`, Leerzeile, darunter eine Zeile mit dem Grund. Ja nur, wenn nichts mehr läuft und diese Übergabe gepusht ist.)
+(Pflicht: `/clear` fett, allein in einer Zeile, davor eine Leerzeile. Bei nein: `**/clear**: nein`, Leerzeile, darunter eine Zeile mit dem Grund. Ja nur, wenn nichts mehr läuft und die Arbeit gepusht ist; die Übergabe selbst liegt nicht im Git.)

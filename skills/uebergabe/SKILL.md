@@ -1,11 +1,11 @@
 ---
 name: uebergabe
-description: Übergabe ans nächste Kontextfenster auf Zuruf. Auslöser „Mach eine Übergabe“, „Mach ein neues Kontextfenster“, „das Fenster wird zu groß“ (auch sinngemäß).
+description: Übergabe ans nächste Kontextfenster auf Zuruf. Auslöser „Mach eine Übergabe“, „Mach ein neues Kontextfenster“, „das Fenster wird zu groß“; im neuen Fenster „Lies die Übergabe“ (auch sinngemäß).
 ---
 
 # Übergabe
 
-Gemeint ist immer der ganze Ablauf: zusammenfassen → Übergabe schreiben → im neuen Fenster weitermachen. Der Nutzer muss nichts zu `/clear` dazusagen. Claude kann `/clear` nicht selbst ausführen; der Nutzer tippt es.
+Gemeint ist immer der ganze Ablauf: zusammenfassen → Übergabe schreiben → im neuen Fenster weitermachen. Der Nutzer muss nichts zu `/clear` dazusagen. Claude kann `/clear` nicht selbst ausführen; der Nutzer tippt es. Nach `/clear` weiß Claude nichts mehr – darum nennt die Schlusszeile den Satz für das neue Fenster. Mit dem Hook (`hooks/hooks.json`, SessionStart nach `/clear`) meldet das neue Fenster eine frische Übergabe selbst; dann reicht nach `/clear` ein beliebiges Wort, z. B. „weiter“.
 
 ## Ablauf
 1. **Zustand lesen, nicht raten:** `git status -sb`, `git log --oneline -3`, laufende Agenten (`ListAgents`), laufende Läufe (im Nachtlauf `<NL>/belege/*/ergebnis.txt`).
@@ -20,8 +20,8 @@ Gemeint ist immer der ganze Ablauf: zusammenfassen → Übergabe schreiben → i
    Nur Beobachtetes; Vermutungen als „Vermutung:“. Keine Schlüssel, Passwörter, privaten Adressen.
 4. **Wegen der Übergabe nichts committen, pushen oder live schalten.** Ungesichertes steht unter „Zuerst“.
 5. **Schlusszeile** (immer, `/clear` fett, allein in einer Zeile, davor eine Leerzeile):
-   - **ja**, wenn nichts mehr läuft: Satz „Das neue Fenster liest zuerst `Uebergabe_Sitzung.md`.“, Leerzeile, `**/clear**: ja`.
+   - **ja**, wenn nichts mehr läuft: Satz: Im neuen Fenster „Lies die Übergabe“ eingeben (im Nachtlauf mit Pfad; mit Hook reicht „weiter“), Leerzeile, `**/clear**: ja`.
    - **nein**, wenn ein Agent oder Lauf läuft oder etwas halb fertig ist: `**/clear**: nein`, Leerzeile, darunter eine Zeile mit dem Grund.
 
 ## Neues Fenster
-Zuerst `Uebergabe_Sitzung.md` lesen, `git status -sb` prüfen, dann beim Punkt „Zuerst“ weitermachen. Entscheidungen des Nutzers nicht neu verhandeln.
+Auf „Lies die Übergabe“ oder die Hook-Meldung „Frische Übergabe: …“: zuerst `Uebergabe_Sitzung.md` lesen (Projektordner, sonst `<NL_BASIS>/aktuell/`), `git status -sb` prüfen, dann beim Punkt „Zuerst“ weitermachen. Entscheidungen des Nutzers nicht neu verhandeln.

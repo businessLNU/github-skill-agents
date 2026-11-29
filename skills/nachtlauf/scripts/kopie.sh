@@ -8,6 +8,7 @@ hier="$(cd "$(dirname "$0")" && pwd)"
 # shellcheck source=gemeinsam.sh
 . "$hier/gemeinsam.sh"
 nl_konfig
+nl_ordner
 
 eigen=0; args=()
 for a in "$@"; do

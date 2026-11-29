@@ -8,7 +8,7 @@
     {
       "name": "nachtlauf",
       "source": "./",
-      "description": "Autonomer Nachtlauf mit Agenten (deutsch): Opus für Geld und Sicherheit, Sonnet für die Hauptarbeit, Haiku für Einfaches."
+      "description": "Autonomer Nachtlauf mit Agenten (deutsch): Opus für Geld und Sicherheit, Sonnet für die Hauptarbeit, Haiku für Einfaches. Dazu Übergabe ans nächste Kontextfenster."
     }
   ]
 }

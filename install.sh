@@ -30,4 +30,18 @@ if [ -n "$projekt" ] && [ ! -f "$ziel/nachtlauf.env" ]; then
 fi
 echo "Installiert nach $ziel"
 echo
+# Hooks: nur vorschlagen, nicht in fremde Einstellungen schreiben.
+hook="$ziel/skills/uebergabe/scripts/neues-fenster.sh"
+stil="$ziel/skills/uebergabe/scripts/antwortstil.sh"
+cat <<EOF
+Optional – zwei Hooks: Übergabe nach /clear melden, kurzer Antwortstil in jeder Sitzung.
+In $ziel/settings.json unter "hooks" eintragen:
+  "SessionStart": [
+    { "matcher": "clear", "hooks": [{ "type": "command",
+      "command": "\\"$hook\\"", "timeout": 10 }] },
+    { "matcher": "startup|resume|clear|compact", "hooks": [{ "type": "command",
+      "command": "\\"$stil\\"", "timeout": 10 }] }
+  ]
+
+EOF
 (cd "${projekt:-$HOME}" && "$ziel/skills/nachtlauf/scripts/pruefe-umgebung.sh") || true

@@ -8,10 +8,10 @@ description: Autonomer Nachtlauf mit Agenten (Etappen in git-Kopien, Wächter, �
 Tagsüber heißt „arbeite weiter“ nur weitermachen. `$S` = Ordner dieses Skills, `$NL` = Nachtordner (gibt `start.sh` aus). Projektregeln stehen in der CLAUDE.md des Projekts, Werte für die Skripte in `<repo>/.claude/nachtlauf.env` (Vorlage `$S/vorlagen/nachtlauf.env`).
 
 ## Start
-1. Läuft schon einer (`<NL_BASIS>/LAUF-AKTIV`, `ListAgents`, `ps -eo pid,lstart,args | grep '[c]laude'`)? Dann still bleiben: nichts bauen, committen, live schalten.
+1. Läuft schon einer (`<NL_BASIS>/LAUF-AKTIV`, `ListAgents`, `ps -eo pid,lstart,args | grep '[c]laude'`)? Dann still bleiben: nichts bauen, committen, live schalten. Ausnahme nach `/clear`: Nennt die Sitzungsübergabe diese Sperre als eigenen Lauf (gleicher Fenstername wie in `LAUF-AKTIV`), dann als Dirigent weitermachen.
 2. Konfig fehlt → aus dem Repo erschließen (package.json, Makefile, CI) und anlegen; Annahmen in die Sitzungsübergabe.
-3. `bash $S/scripts/start.sh --fenster <name>` → legt `$NL` an (`bin/`, `belege/`, `vorlagen/`, `regeln-bauen.md`, `agenten.txt`, Sperre). Ab jetzt nur `$NL/bin/*`.
-4. Ausgangsstand: `$NL/bin/lauf.sh ausgang` im Hintergrund. Rot ohne eigene Änderung → nicht bauen; Ursache klären oder nur lesend arbeiten.
+3. `bash "$S/scripts/start.sh" --fenster <name>` → legt `$NL` an (`bin/`, `belege/`, `vorlagen/`, `proben.md`, `regeln-bauen.md`, `agenten.txt`, Sperre). Ab jetzt nur `$NL/bin/*`.
+4. Ausgangsstand: `$NL/bin/lauf.sh -C <repo> ausgang` im Hintergrund. Rot ohne eigene Änderung → nicht bauen; Ursache klären oder nur lesend arbeiten.
 5. `git status`: Fremdes nie committen, stashen, zurücksetzen; nie `git add -A`. Fremdes im Live-Arbeitsbaum → nicht live schalten, melden.
 6. Schalterstand in Produktion prüfen. `.env` im Git → `kopie.sh` entschärft jede Kopie.
 7. Plan oben: „Nachtlauf <datum> – Für den Morgen“ mit Fenstername und Fahrplan (Reihenfolge = Vorrang, Billiges zuerst). Testnummern vorab vergeben. `$NL/regeln-bauen.md` ausfüllen (≤ 15 Zeilen).
@@ -43,7 +43,7 @@ Nie Haiku für Geld, Sicherheit, Parser, Übersetzung, Layout mit Bild, Gegenpr�
 - Getrennte Spuren parallel in eigenen Kopien; lesende Agenten (Prüfer, Recherche, Bestandsaufnahme) jederzeit parallel.
 - Nächster Bauer liest und plant sofort, ändert erst nach `FERTIG` des Vorgängers (`warte.sh`).
 - Gemeinsame Dateien (Sprachdateien, Listen) klein und örtlich anhängen.
-- Schwere Läufe (Tests, Browser, Build) NUR über `$NL/bin/lauf.sh` (Sperre, `nice`, Zeitgrenze, Log). Geteilte Abhängigkeiten nie neu installieren; bei Schemaänderung `--eigen`.
+- Schwere Läufe (Tests, Browser, Build) NUR über `$NL/bin/lauf.sh -C <kopie>` (Sperre, `nice`, Zeitgrenze, Log; ohne `-C` im aktuellen Ordner). Geteilte Abhängigkeiten nie neu installieren; bei Schemaänderung `--eigen`.
 - Skripte, Logs, Fotos nur in `$NL/belege/<etappe>/`, nie im Scratchpad (alle Agenten teilen es). Laufende Skripte nie überschreiben – neue Datei.
 
 ## Auftrag (Prompt) – feste Bausteine
@@ -59,7 +59,7 @@ Agenten-ID sofort in `agenten.txt` (Zeit aus `date`, ID, Etappe, Modell, Grund) 
 
 ## Je Etappe
 1. Bauer: rot → grün, nur betroffene Wächter, Commit nur eigener Pfade, sofort pushen (`git fetch && git status -sb` vorher, bei Fehler einmal wiederholen).
-2. Hauptsitzung fährt `$NL/bin/lauf.sh <etappe>` im Hintergrund. Es zählt nur ihr Exit-Code, nie „alles grün“ eines Agenten.
+2. Hauptsitzung fährt `$NL/bin/lauf.sh -C $NL/<kopie> <etappe>` im Hintergrund. Es zählt nur ihr Exit-Code, nie „alles grün“ eines Agenten.
 3. Rot → derselbe Bauer korrigiert. Wächter nie lockern.
 4. Neues hinter einen Schalter, ab Werk AUS; „aus = byte-gleich“ beweisen (Vergleich aus unverändertem Stand).
 5. Merge macht die Hauptsitzung (kein Code): Konflikt → `git merge --abort`, als „Schritt 0“ an den nächsten Bauer. Lockfiles: main-Fassung + neu installieren. Mehrere Zweige → Sammelzweig aus `origin/main`, ein voller Lauf, `merge --ff-only`.
@@ -85,7 +85,7 @@ Agenten-ID sofort in `agenten.txt` (Zeit aus `date`, ID, Etappe, Modell, Grund) 
 - Gibt ein Agent beim Warten auf die Sperre ab: selbst `warte.sh <ergebnis.txt>` im Hintergrund, danach Commit/Push per `SendMessage`.
 - Limit, Absturz, Leitungsabbruch: Agenten per `SendMessage <ID>` fortsetzen. Erst `git status`: Halbfertiges als Patch nach `belege/` sichern, dann erst live schalten.
 - Mehr als 3 große Etappen + Opus-Prüfer → Kontolimit einplanen → Sparlauf.
-- Rote Probe ohne Bezug zur Änderung → `$S/referenz/proben.md`.
+- Rote Probe ohne Bezug zur Änderung → `$NL/proben.md`.
 
 ## Sparlauf (Auslöser „Sparlauf“ oder Limit ist der Engpass)
 Wie oben, aber: billigster Punkt zuerst, eine Etappe ist ein gültiger Lauf, nichts zum Füllen. Bauer Sonnet ≤ 60 Aufrufe, Regeldatei ≈ 15 Zeilen, keine Bilder. Prüfer nur bei Geld/Sicherheit (Opus), sonst roter Test + Exit-Codes + Diff ≤ 30 Zeilen. Hauptsitzung wartet passiv auf die Abschlussmeldung.
@@ -95,9 +95,9 @@ Wie oben, aber: billigster Punkt zuerst, eine Etappe ist ein gültiger Lauf, nic
 - Hoher Fund in einer Live-Etappe offen → deren Commits `git revert` (wenn nichts darauf aufbaut), neu live, ganz oben melden.
 - `$NL/Uebergabe_Sitzung.md` ausfüllen; im Plan kurz „Für den Morgen“ mit Verweis und Push-Stand (origin = lokal).
 - Neue allgemeine Lehren als Nachtrag nach `$NL/lehren.md`, nichts doppelt.
-- `bash $S/scripts/start.sh --ende`, Plan-Kopf entfernen, Kopien `git worktree remove`.
+- `bash "$S/scripts/start.sh" --ende`, Plan-Kopf entfernen, Kopien `git worktree remove`.
 
 ## Schlusszeile (immer)
 Jede Ausgabe der Hauptsitzung endet mit einer Zeile zu **/clear**. `/clear` ist immer fett und steht allein in einer eigenen Zeile, davor eine Leerzeile.
-- **ja** (Übergabe geschrieben und gepusht, kein Agent und kein Lauf aktiv, IDs in `agenten.txt`, Kontext groß). Davor steht ein Satz, was das neue Fenster zuerst liest. Danach Leerzeile, dann allein: `**/clear**: ja` (oder `Ich starte **/clear**`).
+- **ja** (Übergabe geschrieben, Arbeit gepusht, kein Agent und kein Lauf aktiv, IDs in `agenten.txt`, Kontext groß). Davor der Satz: Im neuen Fenster „Lies die Übergabe in `$NL/Uebergabe_Sitzung.md`“ eingeben. Danach Leerzeile, dann allein: `**/clear**: ja` (oder `Ich starte **/clear**`).
 - **nein** (Agent oder Lauf läuft, Übergabe fehlt, Etappe halb fertig). Allein: `**/clear**: nein` (oder `Mach **/clear** noch nicht`), dann Leerzeile und darunter eine eigene Zeile mit dem Grund.

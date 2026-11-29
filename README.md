@@ -39,11 +39,17 @@ git clone https://github.com/businessLNU/github-skill-agents && cd github-skill-
 ./install.sh --projekt /pfad/zum/repo # nur für ein Projekt
 ```
 
-**Voraussetzungen:** bash, git ≥ 2.17, awk, Claude Code. Empfohlen: `flock` und `timeout` (auf Linux meist vorhanden: util-linux, coreutils; macOS: `brew install flock coreutils`). Fehlen sie, nehmen die Skripte einen Ersatz. Prüfen mit `skills/nachtlauf/scripts/pruefe-umgebung.sh`.
+**Voraussetzungen:** bash, git ≥ 2.17, awk, Claude Code. Empfohlen: `flock` und `timeout` (auf Linux meist vorhanden: util-linux, coreutils; macOS: `brew install flock coreutils`). Fehlen sie, nehmen die Skripte einen Ersatz. Prüfen mit `skills/nachtlauf/scripts/pruefe-umgebung.sh`; Selbsttest der Skripte in einem Wegwerf-Repo: `bash test/selbsttest.sh` (oder `npm test`).
 
 ## Übergabe auf Zuruf
 
-Der zweite Skill `uebergabe` reagiert auf „Mach eine Übergabe“, „Mach ein neues Kontextfenster“ oder „das Fenster wird zu groß“: Er fasst kurz zusammen, schreibt `Uebergabe_Sitzung.md` und endet mit einer fetten **/clear**-Zeile (ja oder nein). `/clear` tippst du selbst; im neuen Fenster liest Claude zuerst die Übergabe.
+Der zweite Skill `uebergabe` reagiert auf „Mach eine Übergabe“, „Mach ein neues Kontextfenster“ oder „das Fenster wird zu groß“: Er fasst kurz zusammen, schreibt `Uebergabe_Sitzung.md` und endet mit einer fetten **/clear**-Zeile (ja oder nein). `/clear` tippst du selbst (Claude kann es nicht auslösen); danach im neuen Fenster „Lies die Übergabe“ schreiben.
+
+**Hook nach `/clear`:** Als Plugin installiert, meldet ein SessionStart-Hook dem neuen Fenster eine frische `Uebergabe_Sitzung.md` (jünger als 24 h, im Projektordner oder in `<NL_BASIS>/aktuell/`). Dann reicht nach `/clear` ein beliebiges Wort wie „weiter“. Ganz ohne Eingabe geht es nicht: Ein Hook fügt nur Kontext hinzu, Claude antwortet erst auf die nächste Nachricht. Der Hook kostet keine Token, ohne frische Übergabe bleibt er still, und er liest `nachtlauf.env` nur (führt sie nicht aus). Bei Installation per `install.sh`/npx trägst du die Hooks selbst in `~/.claude/settings.json` ein; `install.sh` zeigt die Einträge an.
+
+## Kurzer Antwortstil
+
+Als Plugin installiert, gibt ein zweiter SessionStart-Hook (Start, Resume, `/clear`, Compact) sechs Regeln als Kontext aus: kurz und präzise, Ergebnis zuerst, Schritte nummeriert, keine Floskeln, Fehler sachlich, bei „erklär“ ausführlich. Das sind rund 100 Token je Sitzung. Abschalten mit `NL_ANTWORTSTIL=aus`. Stehen die Regeln schon in `~/.claude/CLAUDE.md`, bleibt der Hook still. Text: [antwortstil.sh](skills/uebergabe/scripts/antwortstil.sh).
 
 ## Einrichten je Projekt
 
@@ -59,7 +65,7 @@ Sage „Nachtlauf“, „Sparlauf“ (sparsam bei Kontolimit) oder „ich gehe s
 | Skript | Zweck |
 |---|---|
 | `start.sh` | Nachtordner anlegen, Sperre gegen Doppelstart (`--ende` entfernt sie) |
-| `lauf.sh` | schwere Läufe unter Sperre, mit `nice`, Zeitgrenze und Log; Ergebnis mit Marke `FERTIG` |
+| `lauf.sh` | schwere Läufe unter Sperre, mit `nice`, Zeitgrenze und Log; `-C <kopie>` wählt den Ordner; Ergebnis mit Marke `FERTIG` |
 | `warte.sh` | auf eine Marke in einer Datei warten |
 | `kopie.sh` | git-Kopie je Agent; entschärft eine `.env`, die im Git liegt |
 | `pruefe-umgebung.sh` | Werkzeuge, Installation und Konfiguration prüfen |
@@ -68,13 +74,15 @@ Sage „Nachtlauf“, „Sparlauf“ (sparsam bei Kontolimit) oder „ich gehe s
 
 ```
 .claude-plugin/          Plugin und Marktplatz
+hooks/hooks.json         SessionStart: neues-fenster.sh (nach /clear), antwortstil.sh (immer)
 agents/                  bau (Sonnet), pruefer (Opus), helfer (Haiku)
-skills/uebergabe/        Übergabe auf Zuruf (SKILL.md)
+skills/uebergabe/        Übergabe auf Zuruf (SKILL.md), scripts/neues-fenster.sh, scripts/antwortstil.sh
 skills/nachtlauf/
   SKILL.md               Kernregeln (wird beim Auslösen geladen)
   referenz/              livegang.md, proben.md – nur bei Bedarf gelesen
   vorlagen/              nachtlauf.env, regeln-bauen.md, Uebergabe.md, Uebergabe_Sitzung.md
   scripts/               start, lauf, warte, kopie, pruefe-umgebung
 beispiele/               Beispielkonfiguration
+test/selbsttest.sh       Selbsttest der Skripte (Wegwerf-Repo)
 install.sh               Installation ohne Plugin-System
 ```

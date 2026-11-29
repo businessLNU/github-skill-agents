@@ -1,7 +1,7 @@
 {
   "name": "nachtlauf",
-  "version": "1.2.0",
-  "description": "Autonomer Nachtlauf mit Agenten: Hauptsitzung dirigiert, Bau-, Prüf- und Helfer-Agenten (Sonnet, Opus, Haiku) arbeiten Etappen in eigenen git-Kopien ab, Wächter belegen jede Etappe.",
+  "version": "1.5.0",
+  "description": "Autonomer Nachtlauf mit Agenten: Hauptsitzung dirigiert, Bau-, Prüf- und Helfer-Agenten (Sonnet, Opus, Haiku) arbeiten Etappen in eigenen git-Kopien ab, Wächter belegen jede Etappe. Dazu Skill uebergabe: Übergabe ans nächste Kontextfenster auf Zuruf. Hook für kurzen Antwortstil.",
   "license": "MIT",
   "author": {
     "name": "PF Dev"

@@ -1,0 +1,14 @@
+{
+  "name": "github-skill-agents",
+  "owner": {
+    "name": "Cookiepass"
+  },
+  "description": "Deutscher Claude-Code-Skill für autonome Nachtläufe mit Agenten.",
+  "plugins": [
+    {
+      "name": "nachtlauf",
+      "source": "./",
+      "description": "Autonomer Nachtlauf mit Agenten (deutsch): Opus für Geld und Sicherheit, Sonnet für die Hauptarbeit, Haiku für Einfaches."
+    }
+  ]
+}

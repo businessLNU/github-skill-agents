@@ -1,6 +1,6 @@
 {
   "name": "github-skill-agents",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Nachtlauf- und Übergabe-Skill für Claude Code: Agenten (Opus, Sonnet, Haiku), Skripte, Vorlagen.",
   "license": "MIT",
   "author": "PF Dev",

@@ -20,8 +20,8 @@ Gemeint ist immer der ganze Ablauf: zusammenfassen → Übergabe schreiben → i
    Nur Beobachtetes; Vermutungen als „Vermutung:“. Keine Schlüssel, Passwörter, privaten Adressen.
 4. **Wegen der Übergabe nichts committen, pushen oder live schalten.** Ungesichertes steht unter „Zuerst“.
 5. **Schlusszeile** (immer, `/clear` fett, allein in einer Zeile, davor eine Leerzeile):
-   - **ja**, wenn nichts mehr läuft: Satz: Im neuen Fenster „Lies die Übergabe“ eingeben (im Nachtlauf mit Pfad; mit Hook reicht „weiter“), Leerzeile, `**/clear**: ja`.
+   - **ja**, wenn nichts mehr läuft: Satz: Im neuen Fenster „Weiter“ eingeben (der Hook meldet die Übergabe; ohne Hook: „Lies die Übergabe“, im Nachtlauf mit Pfad), Leerzeile, `**/clear**: ja`.
    - **nein**, wenn ein Agent oder Lauf läuft oder etwas halb fertig ist: `**/clear**: nein`, Leerzeile, darunter eine Zeile mit dem Grund.
 
 ## Neues Fenster
-Auf „Lies die Übergabe“ oder die Hook-Meldung „Frische Übergabe: …“: zuerst `Uebergabe_Sitzung.md` lesen (Projektordner, sonst `<NL_BASIS>/aktuell/`), `git status -sb` prüfen, dann beim Punkt „Zuerst“ weitermachen. Entscheidungen des Nutzers nicht neu verhandeln.
+Auf „Weiter“, „Lies die Übergabe“ oder die Hook-Meldung „Frische Übergabe: …“: Das ist die Übergabe, **kein Nachtlauf** – den Skill `nachtlauf` nicht starten, es sei denn, die Übergabe nennt ausdrücklich einen laufenden Nachtlauf. Zuerst `Uebergabe_Sitzung.md` lesen (Projektordner, sonst `<NL_BASIS>/aktuell/`), `git status -sb` prüfen, dann beim Punkt „Zuerst“ weitermachen. Entscheidungen des Nutzers nicht neu verhandeln.

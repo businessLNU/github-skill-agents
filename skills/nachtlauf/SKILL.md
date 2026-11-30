@@ -5,7 +5,7 @@ description: Autonomer Nachtlauf mit Agenten (Etappen in git-Kopien, Wächter, �
 
 # Nachtlauf
 
-Tagsüber heißt „arbeite weiter“ nur weitermachen. `$S` = Ordner dieses Skills, `$NL` = Nachtordner (gibt `start.sh` aus). Projektregeln stehen in der CLAUDE.md des Projekts, Werte für die Skripte in `<repo>/.claude/nachtlauf.env` (Vorlage `$S/vorlagen/nachtlauf.env`).
+Tagsüber und nach einer Übergabe („Weiter“, „Lies die Übergabe“) heißt „weiter“ nur weitermachen, kein Nachtlauf. `$S` = Ordner dieses Skills, `$NL` = Nachtordner (gibt `start.sh` aus). Projektregeln stehen in der CLAUDE.md des Projekts, Werte für die Skripte in `<repo>/.claude/nachtlauf.env` (Vorlage `$S/vorlagen/nachtlauf.env`).
 
 ## Start
 1. Läuft schon einer (`<NL_BASIS>/LAUF-AKTIV`, `ListAgents`, `ps -eo pid,lstart,args | grep '[c]laude'`)? Dann still bleiben: nichts bauen, committen, live schalten. Ausnahme nach `/clear`: Nennt die Sitzungsübergabe diese Sperre als eigenen Lauf (gleicher Fenstername wie in `LAUF-AKTIV`), dann als Dirigent weitermachen.
@@ -97,7 +97,7 @@ Wie oben, aber: billigster Punkt zuerst, eine Etappe ist ein gültiger Lauf, nic
 - Neue allgemeine Lehren als Nachtrag nach `$NL/lehren.md`, nichts doppelt.
 - `bash "$S/scripts/start.sh" --ende`, Plan-Kopf entfernen, Kopien `git worktree remove`.
 
-## Schlusszeile (immer)
-Jede Ausgabe der Hauptsitzung endet mit einer Zeile zu **/clear**. `/clear` ist immer fett und steht allein in einer eigenen Zeile, davor eine Leerzeile.
-- **ja** (Übergabe geschrieben, Arbeit gepusht, kein Agent und kein Lauf aktiv, IDs in `agenten.txt`, Kontext groß). Davor der Satz: Im neuen Fenster „Lies die Übergabe in `$NL/Uebergabe_Sitzung.md`“ eingeben. Danach Leerzeile, dann allein: `**/clear**: ja` (oder `Ich starte **/clear**`).
+## Schlusszeile (im laufenden Nachtlauf)
+Nur während eines Nachtlaufs; sonst gilt die Schlusszeile des Skills `uebergabe`. Jede Ausgabe der Hauptsitzung endet mit einer Zeile zu **/clear**. `/clear` ist immer fett und steht allein in einer eigenen Zeile, davor eine Leerzeile.
+- **ja** (Übergabe geschrieben, Arbeit gepusht, kein Agent und kein Lauf aktiv, IDs in `agenten.txt`, Kontext groß). Davor der Satz: Im neuen Fenster „Weiter“ eingeben (der Hook nennt die Übergabe in `$NL/aktuell/`; ohne Hook: „Lies die Übergabe in `$NL/Uebergabe_Sitzung.md`“). Danach Leerzeile, dann allein: `**/clear**: ja` (oder `Ich starte **/clear**`).
 - **nein** (Agent oder Lauf läuft, Übergabe fehlt, Etappe halb fertig). Allein: `**/clear**: nein` (oder `Mach **/clear** noch nicht`), dann Leerzeile und darunter eine eigene Zeile mit dem Grund.

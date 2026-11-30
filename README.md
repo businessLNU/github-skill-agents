@@ -43,9 +43,9 @@ git clone https://github.com/businessLNU/github-skill-agents && cd github-skill-
 
 ## Übergabe auf Zuruf
 
-Der zweite Skill `uebergabe` reagiert auf „Mach eine Übergabe“, „Mach ein neues Kontextfenster“ oder „das Fenster wird zu groß“: Er fasst kurz zusammen, schreibt `Uebergabe_Sitzung.md` und endet mit einer fetten **/clear**-Zeile (ja oder nein). `/clear` tippst du selbst (Claude kann es nicht auslösen); danach im neuen Fenster „Lies die Übergabe“ schreiben.
+Der zweite Skill `uebergabe` reagiert auf „Mach eine Übergabe“, „Mach ein neues Kontextfenster“ oder „das Fenster wird zu groß“: Er fasst kurz zusammen, schreibt `Uebergabe_Sitzung.md` und endet mit einer fetten **/clear**-Zeile (ja oder nein). `/clear` tippst du selbst (Claude kann es nicht auslösen); danach im neuen Fenster „Weiter“ schreiben (ohne Hook: „Lies die Übergabe“).
 
-**Hook nach `/clear`:** Als Plugin installiert, meldet ein SessionStart-Hook dem neuen Fenster eine frische `Uebergabe_Sitzung.md` (jünger als 24 h, im Projektordner oder in `<NL_BASIS>/aktuell/`). Dann reicht nach `/clear` ein beliebiges Wort wie „weiter“. Ganz ohne Eingabe geht es nicht: Ein Hook fügt nur Kontext hinzu, Claude antwortet erst auf die nächste Nachricht. Der Hook kostet keine Token, ohne frische Übergabe bleibt er still, und er liest `nachtlauf.env` nur (führt sie nicht aus). Bei Installation per `install.sh`/npx trägst du die Hooks selbst in `~/.claude/settings.json` ein; `install.sh` zeigt die Einträge an.
+**Hook nach `/clear`:** Als Plugin installiert, meldet ein SessionStart-Hook dem neuen Fenster eine frische `Uebergabe_Sitzung.md` (jünger als 24 h, im Projektordner oder in `<NL_BASIS>/aktuell/`). Dann reicht nach `/clear` „Weiter“. Ganz ohne Eingabe geht es nicht: Ein Hook fügt nur Kontext hinzu, Claude antwortet erst auf die nächste Nachricht. Der Hook kostet keine Token, ohne frische Übergabe bleibt er still, und er liest `nachtlauf.env` nur (führt sie nicht aus). Bei Installation per `install.sh`/npx trägst du die Hooks selbst in `~/.claude/settings.json` ein; `install.sh` zeigt die Einträge an.
 
 ## Kurzer Antwortstil
 

@@ -29,5 +29,5 @@ done
 [ -n "$beste" ] || exit 0
 
 stand="$(date -r "$beste" '+%Y-%m-%d %H:%M' 2>/dev/null || echo unbekannt)"
-echo "Frische Übergabe: $beste (Stand $stand). Zuerst diese Datei lesen, dann \`git status -sb\` prüfen und beim Punkt „Zuerst“ weitermachen. Entscheidungen des Nutzers nicht neu verhandeln."
+echo "Frische Übergabe: $beste (Stand $stand). Das ist eine normale Sitzungsübergabe (Skill uebergabe), kein Nachtlauf. Zuerst diese Datei lesen, dann \`git status -sb\` prüfen und beim Punkt „Zuerst“ weitermachen. Entscheidungen des Nutzers nicht neu verhandeln."
 exit 0

@@ -6,10 +6,13 @@ set -euo pipefail
 quelle="$(cd "$(dirname "$0")" && pwd)"
 ziel="$HOME/.claude"; projekt=""
 case "${1:-}" in
-  --projekt) projekt="$(cd "${2:?Pfad fehlt}" && pwd)"; ziel="$projekt/.claude" ;;
+  --projekt)
+    [ -n "${2:-}" ] || { echo "Pfad fehlt: --projekt PFAD (z. B. --projekt .)" >&2; exit 2; }
+    [ -d "$2" ] || { echo "Ordner nicht gefunden: $2 (Platzhalter durch echten Pfad ersetzen, z. B. --projekt .)" >&2; exit 2; }
+    projekt="$(cd "$2" && pwd)"; ziel="$projekt/.claude" ;;
   -h|--help) sed -n '2,4p' "$0"; exit 0 ;;
   "") ;;
-  *) echo "unbekannte Option: $1" >&2; exit 2 ;;
+  *) echo "unbekannte Option: $1 (Kommentare mit # nicht mitkopieren)" >&2; exit 2 ;;
 esac
 
 mkdir -p "$ziel/skills" "$ziel/agents"

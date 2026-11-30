@@ -27,9 +27,13 @@ claude plugin install nachtlauf@github-skill-agents
 
 **Per npm/npx (eine Zeile, braucht Node ≥ 16):**
 ```
-npx github:businessLNU/github-skill-agents                    # nach ~/.claude
-npx github:businessLNU/github-skill-agents --projekt /pfad    # nur ein Projekt
+npx github:businessLNU/github-skill-agents
 ```
+Das installiert nach `~/.claude` (für alle Projekte). Nur für ein Projekt, aus dem Projektordner heraus:
+```
+npx github:businessLNU/github-skill-agents --projekt .
+```
+(`.` = aktueller Ordner. Platzhalter wie `/pfad` durch einen echten Ordner ersetzen; Kommentare mit `#` nicht mitkopieren, zsh reicht sie sonst als Argumente durch.)
 Im geklonten Ordner: `npm run installieren` bzw. `npm run installieren:projekt`.
 
 *Fehler `EALLOWGIT … Fetching packages of type "git" have been disabled`:* Dein npm hat `allow-git=none` (neue npm-Sicherheitseinstellung, evtl. per Firmen-`.npmrc`). Dann entweder als Plugin installieren (oben), `git clone` + `./install.sh` (unten) oder `npx --allow-git=all github:businessLNU/github-skill-agents` (nur wenn keine Richtlinie es sperrt).

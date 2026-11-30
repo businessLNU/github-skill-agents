@@ -32,6 +32,8 @@ npx github:businessLNU/github-skill-agents --projekt /pfad    # nur ein Projekt
 ```
 Im geklonten Ordner: `npm run installieren` bzw. `npm run installieren:projekt`.
 
+*Fehler `EALLOWGIT … Fetching packages of type "git" have been disabled`:* Dein npm hat `allow-git=none` (neue npm-Sicherheitseinstellung, evtl. per Firmen-`.npmrc`). Dann entweder als Plugin installieren (oben), `git clone` + `./install.sh` (unten) oder `npx --allow-git=all github:businessLNU/github-skill-agents` (nur wenn keine Richtlinie es sperrt).
+
 **Ohne Plugin-System:**
 ```
 git clone https://github.com/businessLNU/github-skill-agents && cd github-skill-agents

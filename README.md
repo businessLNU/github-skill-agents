@@ -41,9 +41,9 @@ Im geklonten Ordner: `npm run installieren` bzw. `npm run installieren:projekt`.
 **Ohne Plugin-System:**
 ```
 git clone https://github.com/businessLNU/github-skill-agents && cd github-skill-agents
-./install.sh                          # nach ~/.claude, für alle Projekte
-./install.sh --projekt /pfad/zum/repo # nur für ein Projekt
+./install.sh
 ```
+Das installiert nach `~/.claude` (für alle Projekte). Nur für ein Projekt: `./install.sh --projekt PFAD` (PFAD = echter Ordner, z. B. `~/mein-projekt`).
 
 **Voraussetzungen:** bash, git ≥ 2.17, awk, Claude Code. Empfohlen: `flock` und `timeout` (auf Linux meist vorhanden: util-linux, coreutils; macOS: `brew install flock coreutils`). Fehlen sie, nehmen die Skripte einen Ersatz. Prüfen mit `skills/nachtlauf/scripts/pruefe-umgebung.sh`; Selbsttest der Skripte in einem Wegwerf-Repo: `bash test/selbsttest.sh` (oder `npm test`).
 

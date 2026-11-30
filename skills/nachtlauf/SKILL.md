@@ -99,5 +99,5 @@ Wie oben, aber: billigster Punkt zuerst, eine Etappe ist ein gültiger Lauf, nic
 
 ## Schlusszeile (im laufenden Nachtlauf)
 Nur während eines Nachtlaufs; sonst gilt die Schlusszeile des Skills `uebergabe`. Jede Ausgabe der Hauptsitzung endet mit einer Zeile zu **/clear**. `/clear` ist immer fett und steht allein in einer eigenen Zeile, davor eine Leerzeile.
-- **ja** (Übergabe geschrieben, Arbeit gepusht, kein Agent und kein Lauf aktiv, IDs in `agenten.txt`, Kontext groß). Davor der Satz: Im neuen Fenster „Weiter“ eingeben (der Hook nennt die Übergabe in `$NL/aktuell/`; ohne Hook: „Lies die Übergabe in `$NL/Uebergabe_Sitzung.md`“). Danach Leerzeile, dann allein: `**/clear**: ja` (oder `Ich starte **/clear**`).
+- **ja** (Übergabe geschrieben, Arbeit gepusht, kein Agent und kein Lauf aktiv, IDs in `agenten.txt`, Kontext groß). Davor der Satz: Im neuen Fenster „Weiter“ eingeben (nur ohne Hook: „Lies die Übergabe in `$NL/Uebergabe_Sitzung.md`“). Keine Prüflisten, keine Erklärungen zum Hook. Danach Leerzeile, dann allein: `**/clear**: ja` (oder `Ich starte **/clear**`).
 - **nein** (Agent oder Lauf läuft, Übergabe fehlt, Etappe halb fertig). Allein: `**/clear**: nein` (oder `Mach **/clear** noch nicht`), dann Leerzeile und darunter eine eigene Zeile mit dem Grund.

@@ -19,9 +19,10 @@ Gemeint ist immer der ganze Ablauf: zusammenfassen → Übergabe schreiben → i
    - **Dateien und Befehle**, die das neue Fenster braucht.
    Nur Beobachtetes; Vermutungen als „Vermutung:“. Keine Schlüssel, Passwörter, privaten Adressen.
 4. **Wegen der Übergabe nichts committen, pushen oder live schalten.** Ungesichertes steht unter „Zuerst“.
-5. **Schlusszeile** (immer, `/clear` fett, allein in einer Zeile, davor eine Leerzeile):
-   - **ja**, wenn nichts mehr läuft: Satz: Im neuen Fenster „Weiter“ eingeben (der Hook meldet die Übergabe; ohne Hook: „Lies die Übergabe“, im Nachtlauf mit Pfad), Leerzeile, `**/clear**: ja`.
+5. **Schlusszeile** (immer; `/clear` fett, allein in einer Zeile, davor eine Leerzeile). Der Nutzer erfährt nur, was er tut:
+   - **ja**, wenn nichts mehr läuft: Satz „Im neuen Fenster „Weiter“ eingeben.“ (nur wenn der Hook fehlt, z. B. Installation per `npx`: „Lies die Übergabe“), Leerzeile, `**/clear**: ja`.
    - **nein**, wenn ein Agent oder Lauf läuft oder etwas halb fertig ist: `**/clear**: nein`, Leerzeile, darunter eine Zeile mit dem Grund.
+   - **Verboten in der Ausgabe an den Nutzer:** Nachtlauf erwähnen (auch „kein Nachtlauf“), Prüflisten oder Testschritte („danach prüfen: …“), Erklärungen zum Hook. „Kein Nachtlauf“ steht nur in der Hook-Meldung und im Abschnitt „Neues Fenster“.
 
 ## Neues Fenster
 Auf „Weiter“, „Lies die Übergabe“ oder die Hook-Meldung „Frische Übergabe: …“: Das ist die Übergabe, **kein Nachtlauf** – den Skill `nachtlauf` nicht starten, es sei denn, die Übergabe nennt ausdrücklich einen laufenden Nachtlauf. Zuerst `Uebergabe_Sitzung.md` lesen (Projektordner, sonst `<NL_BASIS>/aktuell/`), `git status -sb` prüfen, dann beim Punkt „Zuerst“ weitermachen. Entscheidungen des Nutzers nicht neu verhandeln.

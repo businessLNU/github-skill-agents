@@ -53,7 +53,7 @@ Als Plugin installiert, gibt ein zweiter SessionStart-Hook (Start, Resume, `/cle
 
 ## Einrichten je Projekt
 
-1. `skills/nachtlauf/vorlagen/nachtlauf.env` nach `<repo>/.claude/nachtlauf.env` kopieren und anpassen: Ablageort, Wächter-Befehl, Livegang, geteilte Ordner. Beispiel: [beispiele/cookiepass.env](beispiele/cookiepass.env).
+1. `skills/nachtlauf/vorlagen/nachtlauf.env` nach `<repo>/.claude/nachtlauf.env` kopieren und anpassen: Ablageort, Wächter-Befehl, Livegang, geteilte Ordner. Beispiel: [beispiele/node-prisma.env](beispiele/node-prisma.env).
 2. Projektregeln (Commit-Stil, tabu-Dateien, Sprachen) gehören in die `CLAUDE.md` des Projekts.
 
 Fehlt die Konfiguration, legt die Hauptsitzung sie aus dem Repo an und nennt ihre Annahmen in der Übergabe.

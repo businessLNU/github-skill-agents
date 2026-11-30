@@ -87,8 +87,8 @@ else
   echo "  --    Zeitgrenze übersprungen (kein timeout)"
 fi
 
-# Sperre: zwei Läufe gleichzeitig dürfen sich nicht überlappen
-lauf_par() { "$NL/bin/lauf.sh" "par$1" "mkdir '$T/excl' && sleep 3 && rmdir '$T/excl'" >/dev/null 2>&1; echo $? > "$T/par$1.rc"; }
+# Sperre: zwei Läufe gleichzeitig dürfen sich nicht überlappen (Schlafzeit unter NL_TIMEOUT=3)
+lauf_par() { "$NL/bin/lauf.sh" "par$1" "mkdir '$T/excl' && sleep 1 && rmdir '$T/excl'" >/dev/null 2>&1; echo $? > "$T/par$1.rc"; }
 lauf_par 1 & p1=$!; lauf_par 2 & p2=$!
 wait "$p1" "$p2"
 pruef "Sperre: parallele Läufe nacheinander" '[ "$(cat "$T/par1.rc")" = 0 ] && [ "$(cat "$T/par2.rc")" = 0 ]'

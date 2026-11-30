@@ -1,6 +1,6 @@
 # GitHub Skill Agents – Nachtlauf-Skill für Claude Code
 
-Eine Hauptsitzung dirigiert, Agenten bauen und prüfen Etappen in eigenen git-Kopien, Wächter (Tests) belegen jede Etappe per Exit-Code, und morgens liegt eine Übergabe mit den offenen Entscheidungen bereit. Entstanden im Projekt Cookiepass aus über 20 Nachtläufen. Unabhängig von Sprache und Framework: alles Projektspezifische steht in einer Konfigurationsdatei.
+Eine Hauptsitzung dirigiert, Agenten bauen und prüfen Etappen in eigenen git-Kopien, Wächter (Tests) belegen jede Etappe per Exit-Code, und morgens liegt eine Übergabe mit den offenen Entscheidungen bereit. Unabhängig von Sprache und Framework: alles Projektspezifische steht in einer Konfigurationsdatei.
 
 ## Modelle
 
